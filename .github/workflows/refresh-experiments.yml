@@ -1,0 +1,71 @@
+name: Refresh latest experiments
+
+# Daily check of https://placona.co.uk/experiments.json. If the feed is live,
+# valid and different from the README, the latest experiments block is rewritten
+# on a fixed branch and ONE pull request is opened or updated for review.
+# Nothing is merged automatically.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-experiments
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  BRANCH: automation/refresh-experiments
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Offline tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Refresh README block
+        id: refresh
+        run: python3 scripts/update_experiments.py --readme README.md
+
+      - name: Push branch and open or update the pull request
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          # GITHUB_TOKEN cannot create pull requests unless the repository setting
+          # "Allow GitHub Actions to create and approve pull requests" is on.
+          # An optional PROFILE_PR_TOKEN secret (fine-grained PAT, Pull requests
+          # write on this repository only) is used for the PR step if present.
+          GH_TOKEN: ${{ secrets.PROFILE_PR_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add README.md
+          git commit -m "Refresh latest experiments from placona.co.uk"
+          git push --force origin "$BRANCH"
+
+          body="Automated refresh of the **Latest experiments** block in \`README.md\` from https://placona.co.uk/experiments.json.
+
+          The feed and every linked experiment page were checked before this change was made. Only the text between the \`EXPERIMENTS\` markers changed. Review the diff and merge, or close this pull request to skip it; the next daily run reopens it only if the feed differs from \`main\` again."
+
+          existing=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --body "$body"
+            echo "Updated pull request #$existing"
+          elif ! gh pr create --base main --head "$BRANCH" \
+                 --title "Refresh latest experiments" --body "$body"; then
+            echo "::error::Branch $BRANCH was pushed but the pull request could not be created. Turn on 'Allow GitHub Actions to create and approve pull requests' or add a PROFILE_PR_TOKEN secret. Compare: https://github.com/${{ github.repository }}/compare/main...$BRANCH"
+            exit 1
+          fi

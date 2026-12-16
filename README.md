@@ -55,6 +55,12 @@ Created and led international DevRel programs that helped establish Twilio as th
 - **Speaking globally** — 50+ conferences on DevRel strategy and community building
 - **Advising startups** — Helping companies build their developer programs
 
+## Latest experiments
+
+<!-- EXPERIMENTS:START -->
+- [Every experiment, with the code and what went wrong](https://placona.co.uk/): this list refreshes daily from placona.co.uk.
+<!-- EXPERIMENTS:END -->
+
 ## Latest Blog Posts
 
 <!-- BLOG-POST-LIST:START -->

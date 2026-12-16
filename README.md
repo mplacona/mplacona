@@ -1,8 +1,14 @@
 # Hi, I'm Marcos 👋
 
-📍 **Bedfordshire, UK** | 🎤 **DevRel Leader & Speaker** | 🚀 **Founder & Solopreneur**
+I build software and test which parts of my work I can hand over to AI. I share the code, what went wrong and how much of my time it took.
 
-🪪 **[marcos.md](https://marcos.md)**: who I am, what I work on and how to reach me, in one page written for people and AI agents.
+**[Start at placona.co.uk](https://placona.co.uk/)** for my writing, apps and experiments. You can also [watch the tests](https://www.youtube.com/@mplacona) or read [my profile for AI agents](https://marcos.md/).
+
+### One experiment you can try
+
+I picked eight integrations where two coding agents had previously used an older API. I put the same five lines of guidance for each integration in `AGENTS.md` or `README.md`, then repeated the task in fresh folders with web access off. The generated code used the current API form in 32 of 32 runs with `AGENTS.md` and 8 of 32 with `README.md`. For Supabase, both files worked every time.
+
+[Watch the experiment](https://www.youtube.com/watch?v=nqujfZWroAc). I checked which API the agents wrote, not whether every integration ran successfully.
 
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
@@ -13,9 +19,7 @@
 ![Android](https://img.shields.io/badge/-Android-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![AI](https://img.shields.io/badge/-AI-412991?style=flat-square&logo=openai&logoColor=white)
 
-> Building developer tools and helping companies create thriving developer communities. After a decade leading DevRel at companies like Twilio and Circle, I'm now building products and sharing what I've learned.
-
-🎯 **Founder @ [DevRel Bridge](https://devrelbridge.com)** — Shaping the future of Developer Relations
+I founded [DevRel Bridge](https://devrelbridge.com) to help teams get developers from signup to a working integration. I also co-wrote [How to Build Developer Ecosystems](https://devrelbridge.com/book) with Amir Shevat.
 
 ## Current Projects
 

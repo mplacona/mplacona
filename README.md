@@ -58,7 +58,7 @@ Created and led international DevRel programs that helped establish Twilio as th
 ## Latest experiments
 
 <!-- EXPERIMENTS:START -->
-- [Every experiment, with the code and what went wrong](https://placona.co.uk/): this list refreshes daily from placona.co.uk.
+- [Does a five\-line AGENTS.md make coding agents write the current version?](https://placona.co.uk/experiments/agents-md/) (24 Nov 2026): Ninety\-six runs across Claude Code and Codex, eight products and three conditions. The same five lines gave 32 of 32 current answers in AGENTS.md and 8 of 32 in README.md.
 <!-- EXPERIMENTS:END -->
 
 ## Latest Blog Posts

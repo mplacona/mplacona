@@ -58,6 +58,10 @@ Created and led international DevRel programs that helped establish Twilio as th
 ## Latest experiments
 
 <!-- EXPERIMENTS:START -->
+- [What does a pause cost in Claude Code's prompt cache?](https://placona.co.uk/experiments/cache-pause-cost/) (7 Dec 2026): Claude Code and Codex paused from 1 to 65 minutes. A subagent paused for six minutes rebuilt 151,359 tokens, 21.5 times the cost of the same request after four.
+- [What does a coding agent do when Gmail's MCP server has no send tool?](https://placona.co.uk/experiments/gmail-mcp-send/) (30 Nov 2026): Twelve send requests to Claude Code across Google's two Gmail MCP addresses\: six emails arrived, three became drafts, three never started, and no run claimed a send that did not happen.
+- [When a coding agent says it is done, what does it check against?](https://placona.co.uk/experiments/agent-verify/) (24 Nov 2026): Twenty Claude Code and Codex runs on five products. Fourteen said the job was done and twelve of those had proof from the product itself.
+- [Do coding agents ever open a product's llms.txt?](https://placona.co.uk/experiments/llms-txt-explained/) (24 Nov 2026): Forty Claude Code and Codex runs on ten products that publish an llms.txt. Two requested it, both Claude Code, and neither went there first.
 - [Does a five\-line AGENTS.md make coding agents write the current version?](https://placona.co.uk/experiments/agents-md/) (24 Nov 2026): Ninety\-six runs across Claude Code and Codex, eight products and three conditions. The same five lines gave 32 of 32 current answers in AGENTS.md and 8 of 32 in README.md.
 <!-- EXPERIMENTS:END -->
 
